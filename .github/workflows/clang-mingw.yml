@@ -39,14 +39,14 @@ jobs:
       uses: actions/cache@v4
       with:
         path: ${{ runner.workspace }}/qt-source
-        key: qt-source-6.8.2
+        key: qt-source-6.12.1
 
     - name: Clone Qt repo and its submodules
       working-directory: ${{ runner.workspace }}
       if: steps.cache-qt-repo.outputs.cache-hit != 'true'
       run: |
         # Clone Qt6 repo
-        git clone git://code.qt.io/qt/qt5.git -b v6.8.2 --depth 1 qt-source
+        git clone git://code.qt.io/qt/qt5.git -b v6.12.1 --depth 1 qt-source
         cd qt-source
         git apply ${{ github.workspace }}/0001-shadow-clone-for-submodules.patch
         perl init-repository.pl --shallow
@@ -86,18 +86,18 @@ jobs:
     # Create archive of the pre-built Qt binaries
     - name: Package binaries
       working-directory: ${{ runner.workspace }}/qt-release
-      run: 7z a ${{ github.workspace }}\\qt6_683_llvm-mingw64_static.zip .
+      run: 7z a ${{ github.workspace }}\\qt6_6121_llvm-mingw64_static.zip .
 
     - name: Release
       uses: softprops/action-gh-release@v2.2.1
       if: startsWith(github.ref, 'refs/tags/')
       with:
-        files: qt6_683_llvm-mingw64_static_static.zip
+        files: qt6_6121_llvm-mingw64_static.zip
 
     - name: Upload artifact
       uses: actions/upload-artifact@v4.6.0
       with:
         overwrite: true
-        name: qt6_683_llvm-mingw64_static_static
+        name: qt6_6121_llvm-mingw64_static
         path: ${{ runner.workspace }}/qt-release
 
