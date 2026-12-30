@@ -39,8 +39,8 @@ jobs:
           echo "clarch=x64" >> "$GITHUB_OUTPUT"
         fi
 
-    - uses: actions/checkout@v6
-    - uses: actions/setup-python@v6
+    - uses: actions/checkout@v7
+    - uses: actions/setup-python@v7
     - run: python --version
 
     - name: Setup the compiler
@@ -50,7 +50,7 @@ jobs:
 
     - name: Cache huge Qt repo
       id: cache-qt-repo
-      uses: actions/cache@v5
+      uses: actions/cache@v6
       with:
         path: ${{ runner.workspace }}/qt-source
         key: qt-source-${{matrix.qtversion}}
